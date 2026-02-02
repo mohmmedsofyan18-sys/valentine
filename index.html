@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Will You Be My Valentine? 💝</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+    body {
+
+        margin: 0;
+
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+
+        background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+
+        height: 100vh;
+
+        overflow: hidden;
+
+        color: #ff4757;
+
+        text-align: center;
+
+    }
+
+    h1, h2 {
+
+        margin-top: 40px;
+
+    }
+
+    .container {
+
+        position: relative;
+
+        z-index: 2;
+
+    }
+
+    button {
+
+        background: #ff6b6b;
+
+        border: none;
+
+        padding: 15px 25px;
+
+        font-size: 18px;
+
+        border-radius: 30px;
+
+        color: white;
+
+        cursor: pointer;
+
+        margin: 10px;
+
+        transition: 0.3s;
+
+    }
+
+    button:hover {
+
+        background: #ff8787;
+
+        transform: scale(1.1);
+
+    }
+
+    .hidden {
+
+        display: none;
+
+    }
+
+    .floating {
+
+        position: absolute;
+
+        font-size: 30px;
+
+        animation: float 15s linear infinite;
+
+        opacity: 0.7;
+
+    }
+
+    @keyframes float {
+
+        from {
+
+            transform: translateY(100vh) translateX(0);
+
+        }
+
+        to {
+
+            transform: translateY(-100vh) translateX(50px);
+
+        }
+
+    }
+
+    .love-meter {
+
+        font-size: 30px;
+
+        margin-top: 20px;
+
+    }
+
+    input[type=range] {
+
+        width: 80%;
+
+    }
+
+    .celebration {
+
+        font-size: 28px;
+
+        animation: pop 0.5s infinite alternate;
+
+    }
+
+    @keyframes pop {
+
+        from { transform: scale(1); }
+
+        to { transform: scale(1.1); }
+
+    }
+
+    .music-btn {
+
+        position: fixed;
+
+        bottom: 20px;
+
+        right: 20px;
+
+    }
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Floating Emojis -->
+
+<script>
+
+const emojis = ['❤️','💖','💝','💗','💓','🧸','🐻'];
+
+for (let i = 0; i < 30; i++) {
+
+    let span = document.createElement('span');
+
+    span.className = 'floating';
+
+    span.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+    span.style.left = Math.random() * 100 + 'vw';
+
+    span.style.animationDuration = (10 + Math.random() * 10) + 's';
+
+    document.body.appendChild(span);
+
+}
+
+</script>
+
+<div class="container">
+
+    <!-- Question 1 -->
+
+    <div id="q1">
+
+        <h1>Hi Khadija 💕</h1>
+
+        <h2>Do you like me?</h2>
+
+        <button onclick="secretLove()">Yes</button>
+
+        <button onclick="secretLove()">No</button>
+
+        <p id="secret" class="hidden">I don't like you, I love you! ❤️</p>
+
+    </div>
+
+    <!-- Question 2 -->
+
+    <div id="q2" class="hidden">
+
+        <h2>How much do you love me?</h2>
+
+        <input type="range" min="0" max="6000" value="100" oninput="updateLove(this.value)">
+
+        <div class="love-meter" id="loveText">This much! 100%</div>
+
+        <p id="loveMessage"></p>
+
+        <button onclick="nextQuestion()">Next ❤️</button>
+
+    </div>
+
+    <!-- Question 3 -->
+
+    <div id="q3" class="hidden">
+
+        <h2>Will you be my Valentine...?</h2>
+
+        <button onclick="celebrate()">Yes!</button>
+
+        <button onclick="runAway(this)">No</button>
+
+    </div>
+
+    <!-- Celebration -->
+
+    <div id="final" class="hidden celebration">
+
+        <h1>Yay! I'm the luckiest person...</h1>
+
+        <p>Now come get your gift...</p>
+
+        <p>🎁💖🤗💝💋❤️💕</p>
+
+    </div>
+
+</div>
+
+<!-- Music -->
+
+<audio id="music" loop>
+
+    <source src="YOUR_CLOUDINARY_URL_HERE" type="audio/mpeg">
+
+</audio>
+
+<button class="music-btn" onclick="toggleMusic()">🎵 Play Music</button>
+
+<script>
+
+function secretLove() {
+
+    document.getElementById('secret').classList.remove('hidden');
+
+    setTimeout(() => {
+
+        document.getElementById('q1').classList.add('hidden');
+
+        document.getElementById('q2').classList.remove('hidden');
+
+    }, 2000);
+
+}
+
+function updateLove(val) {
+
+    document.getElementById('loveText').innerText = "This much! " + val + "%";
+
+    let msg = "";
+
+    if (val > 5000) msg = "WOOOOW You love me that much?? 🥰🚀💝";
+
+    else if (val > 1000) msg = "To infinity and beyond! 🚀💝";
+
+    else if (val > 100) msg = "And beyond! 🥰";
+
+    document.getElementById('loveMessage').innerText = msg;
+
+}
+
+function nextQuestion() {
+
+    document.getElementById('q2').classList.add('hidden');
+
+    document.getElementById('q3').classList.remove('hidden');
+
+}
+
+function runAway(btn) {
+
+    btn.style.position = 'absolute';
+
+    btn.style.left = Math.random() * 80 + 'vw';
+
+    btn.style.top = Math.random() * 80 + 'vh';
+
+}
+
+function celebrate() {
+
+    document.getElementById('q3').classList.add('hidden');
+
+    document.getElementById('final').classList.remove('hidden');
+
+}
+
+function toggleMusic() {
+
+    const music = document.getElementById('music');
+
+    const btn = document.querySelector('.music-btn');
+
+    if (music.paused) {
+
+        music.volume = 0.5;
+
+        music.play();
+
+        btn.innerText = "🔇 Stop Music";
+
+    } else {
+
+        music.pause();
+
+        btn.innerText = "🎵 Play Music";
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>
+    
+  </body>
+  
+</html>
